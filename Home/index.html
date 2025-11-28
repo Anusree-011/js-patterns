@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>React Alphabet Patterns - Simple For Loops</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const Main = () => {
+      const n = 5;
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      // 1. Right-angled Alphabet Triangle
+      const pattern1 = [];
+      for(let i = 0; i < n; i++){
+        let row = "";
+        for(let j = 0; j <= i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern1.push(row.trim());
+      }
+      // 2. Right-angled Reverse Alphabet Triangle
+      const pattern2 = [];
+      for(let i = n; i > 0; i--){
+        let row = "";
+        for(let j = 0; j < i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern2.push(row.trim());
+      }
+      // 3. Alphabet Pyramid
+      const pattern3 = [];
+      for(let i = 0; i < n; i++){
+        let row = " ".repeat(n - i - 1);
+        for(let j = 0; j <= i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern3.push(row.trim());
+      }
+
+      // 4. Reverse Alphabet Pyramid
+      const pattern4 = [];
+      for(let i = n; i > 0; i--){
+        let row = " ".repeat(n - i);
+        for(let j = 0; j < i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern4.push(row.trim());
+      }
+
+      // 5. Full Alphabet Diamond
+      const pattern5 = [];
+      // top
+      for(let i = 0; i < n; i++){
+        let row = " ".repeat(n - i - 1);
+        for(let j = 0; j <= i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern5.push(row.trim());
+      }
+      // bottom
+      for(let i = n - 2; i >= 0; i--){
+        let row = " ".repeat(n - i - 1);
+        for(let j = 0; j <= i; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern5.push(row.trim());
+      }
+
+      // 6. Right-aligned Alphabet Triangle
+      const pattern6 = [];
+      let count = 0;
+      for(let i = 0; i < n; i++){
+        let row = " ".repeat(n - i - 1);
+        for(let j = 0; j <= i; j++){
+          row += alphabet[count % 26] + " ";
+          count++;
+        }
+        pattern6.push(row.trim());
+      }
+
+      // 7. Left-aligned Reverse Alphabet Triangle
+      const pattern7 = [];
+      for(let i = n; i > 0; i--){
+        let row = "";
+        for(let j = i - 1; j >= 0; j--){
+          row += alphabet[j] + " ";
+        }
+        pattern7.push(row.trim());
+      }
+
+      // 8. Alphabet Square Pattern
+      const pattern8 = [];
+      for(let i = 0; i < n; i++){
+        let row = "";
+        for(let j = 0; j < n; j++){
+          row += alphabet[j] + " ";
+        }
+        pattern8.push(row.trim());
+      }
+
+      // 9. Diagonal Alphabet Pattern
+      const pattern9 = [];
+      for(let i = 0; i < n; i++){
+        let row = "  ".repeat(i) + alphabet[i];
+        pattern9.push(row);
+      }
+
+      // 10. Right-angled Triangle with Repeating Letters
+      const pattern10 = [];
+      for(let i = 0; i < n; i++){
+        let row = "";
+        for(let j = 0; j <= i; j++){
+          row += alphabet[i] + " ";
+        }
+        pattern10.push(row.trim());
+      }
+
+      const allPatterns = [
+        { title: "1. Right-angled Alphabet Triangle", pattern: pattern1 },
+        { title: "2. Right-angled Reverse Alphabet Triangle", pattern: pattern2 },
+        { title: "3. Alphabet Pyramid", pattern: pattern3 },
+        { title: "4. Reverse Alphabet Pyramid", pattern: pattern4 },
+        { title: "5. Full Alphabet Diamond", pattern: pattern5 },
+        { title: "6. Right-aligned Alphabet Triangle", pattern: pattern6 },
+        { title: "7. Left-aligned Reverse Alphabet Triangle", pattern: pattern7 },
+        { title: "8. Alphabet Square Pattern", pattern: pattern8 },
+        { title: "9. Diagonal Alphabet Pattern", pattern: pattern9 },
+        { title: "10. Right-angled Triangle with Repeating Letters", pattern: pattern10 }
+      ];
+
+      return (
+        <div style={{ fontFamily: "monospace", whiteSpace: "pre", textAlign: "center" }}>
+          <h1>JavaScript Alphabet Patterns </h1><br/><br/><br/>
+          {allPatterns.map(({ title, pattern }, idx) => (
+            <div key={idx} style={{ marginBottom: "20px" }}>
+              <h2>{title}</h2>
+              {pattern.map((row, i) => <div key={i}>{row}</div>)}
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<Main />);
+  </script>
+</body>
+</html>
